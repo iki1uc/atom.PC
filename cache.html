@@ -1,1 +1,69 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CACHE · ungerade · Pyramide Pipeline Pumpe · 3/9 · byte kb mb gb</title>
+<style>body{background:#000;color:#0ff;font-family:Consolas,monospace;margin:0;padding:10px}
+h1{color:#ffd700;font-size:16px}button,input,textarea{background:#111;color:#0ff;border:1px solid #333;padding:6px;border-radius:5px;font-family:inherit}
+button:hover{border-color:#ffd700;color:#ffd700}.row{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.box{border:1px solid #1a1a2a;background:#0a0a12;border-radius:8px;padding:8px;margin:8px 0}
+#log{border:1px solid #222;height:150px;overflow:auto;padding:8px;font-size:11px;white-space:pre-wrap}
+.pyr{text-align:center;line-height:1.5}.pyr b{color:#ffd700}table{border-collapse:collapse;font-size:11px}td,th{border:1px solid #222;padding:3px 6px}
+.node{margin-left:18px}.node b{color:#ffd700}</style></head><body>
+<h1>⚡ CACHE — Regel UNGERADE · Pyramide · Pipeline · Pumpe · 3 / 9 getimmt</h1>
+<div>Gerade = kein Platz. 3·9·27·81·243·729 · byte→kb→mb→gb · UNKNOWN nie FAIL · Fehler = Feature</div>
 
+<div class="box"><b style="color:#ffd700">PYRAMIDE ungerade</b><div class="pyr" id="pyr"></div></div>
+
+<div class="box"><b style="color:#ffd700">GRÖSSE 3 / 9</b>
+<div class="row"><input id="zahl" type="number" value="729"><button onclick="groesse()">RECHNEN</button></div>
+<div id="gr"></div>
+<table><tr><th>Stufe</th><th>byte</th><th>kb</th><th>mb</th><th>gb</th></tr>
+<tr><td>3</td><td>3</td><td>0,003</td><td>?</td><td>?</td></tr>
+<tr><td>9</td><td>9</td><td>0,009</td><td>?</td><td>?</td></tr>
+<tr><td>729</td><td>729</td><td>0,729</td><td>0,000729</td><td>?</td></tr>
+<tr><td>729k</td><td>729.000</td><td>729</td><td>0,729</td><td>0,000729</td></tr>
+<tr><td>729M</td><td>729.000.000</td><td>729.000</td><td>729</td><td>0,729</td></tr></table>
+<div>1 kb = 1000 byte hier, benannt. 1024 wäre andere Regel, nicht geraten.</div></div>
+
+<div class="box"><b style="color:#ffd700">PIPELINE + PUMPE</b>
+<div>Quelle → Pyramide (ungerade prüfen) → Cache (3/9 Plätze) → Pipeline → Ziel</div>
+<div class="row"><input id="wert" value="aaaabbbccaaa"><button onclick="pumpe()">▶ PUMPE 1 TAKT</button>
+<button onclick="auto()">▶▶ 9 TAKTE</button><button onclick="zeige()">CACHE ZEIGEN</button></div>
+<div id="cache"></div></div>
+
+<div class="box"><b style="color:#ffd700">WIE LHA · QYC · HDF</b>
+<div><b>LHA</b> (echt): Wörterbuch + Huffman. Wiederholung wird Verweis statt Text. Demo unten: Lauf-Länge, ehrlich benannt, nicht LHA selbst.</div>
+<div><b>HDF</b> (echt): Daten in Blöcke/Chunks, jeder Block einzeln lesbar, Baum darüber.</div>
+<div><b>QYC</b>: ? = UNKNOWN, keine Quelle. Wird nicht erfunden.</div>
+<div class="row"><button onclick="pack()">PACKEN Demo</button></div><div id="pack"></div></div>
+
+<div class="box"><b style="color:#ffd700">GODOT-like Szene</b>
+<div class="node"><b>Cache</b> (Node)
+<div class="node"><b>Pyramide</b> 3·9·27·81·243·729
+<div class="node"><b>Pipeline</b> Quelle→Cache→Ziel</div>
+<div class="node"><b>Pumpe</b> Takt 3 / 9</div></div>
+<div class="node"><b>Plug-ins</b> lha · hdf · qyc ? = UNKNOWN</div></div>
+<div>Godot-Regel: alles Node, Kind erbt vom Eltern, Signal statt Direktgriff.</div></div>
+
+<div id="log"></div>
+<script>
+const log=m=>{const e=document.getElementById('log');e.textContent+=m+'\n';e.scrollTop=e.scrollHeight};
+const UNGERADE=[3,9,27,81,243,729];
+document.getElementById('pyr').innerHTML=UNGERADE.map((n,i)=>'<b>'+'▲'.repeat(i+1)+'</b> '+n).join('<br>');
+function groesse(){const b=+document.getElementById('zahl').value||0;
+ document.getElementById('gr').textContent=b+' byte = '+(b/1e3)+' kb = '+(b/1e6)+' mb = '+(b/1e9)+' gb · '+(b%2?'ungerade ✓':'gerade, kein Platz, +1 = '+(b+1));
+ log('Größe '+b+' byte');}
+const CACHE=new Map();let takt=0;
+function pumpe(){takt++;const w=document.getElementById('wert').value;
+ const platz=UNGERADE.find(n=>w.length<=n)||729;
+ if(CACHE.has(w)){log('Takt '+takt+' CACHE-TREFFER '+w+' Platz '+platz);return}
+ CACHE.set(w,{platz,takt,byte:w.length});
+ if(CACHE.size>9){const alt=CACHE.keys().next().value;CACHE.delete(alt);log('Cache voll 9, ältester raus: '+alt);}
+ log('Takt '+takt+' PUMPE rein: '+w+' '+w.length+' byte → Platz '+platz+' (ungerade)');
+ zeige();}
+function auto(){for(let i=0;i<9;i++)pumpe();}
+function zeige(){document.getElementById('cache').innerHTML=[...CACHE].map(([k,v])=>v.platz+' · '+k+' · Takt '+v.takt).join('<br>')||'leer, F0, ? = UNKNOWN';}
+function pack(){const w=document.getElementById('wert').value;let out='',i=0;
+ while(i<w.length){let j=i;while(j<w.length&&w[j]===w[i])j++;const n=j-i;out+=n>1?n+w[i]:w[i];i=j;}
+ document.getElementById('pack').textContent=w+' ('+w.length+' byte) → '+out+' ('+out.length+' byte) · Ersparnis '+(w.length-out.length)+' byte';
+ log('Pack Demo '+w.length+'→'+out.length);}
+groesse();zeige();log('⚡ ready. PUMPE drücken. QYC ? = UNKNOWN.');
+</script></body></html>
