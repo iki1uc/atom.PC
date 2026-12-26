@@ -1,0 +1,50 @@
+
+bench9.html
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BENCH9 )9( PIPELINE stresst Respos</title>
+<style>body{margin:0;background:#000;color:#ffd700;font:13px Consolas,monospace;padding:10px}
+h1{font-size:16px;margin:4px 0}button{background:#111;color:#ffd700;border:1px solid #ffd700;
+padding:8px 14px;border-radius:6px;font-family:inherit;cursor:pointer}button:hover{background:#ffd700;color:#000}
+.card{border:1px solid #333;border-left:5px solid #555;padding:9px;margin:7px 0;background:#0a0a0a;border-radius:6px}
+.ok{border-left-color:#0f0}.ko{border-left-color:#f00}.un{border-left-color:#ffd700}
+a{color:#6cf;word-break:break-all}.dim{color:#999}</style></head><body>
+<h1>)9( BENCH9 — PIPELINE stresst Respos</h1>
+<div class="dim">9 Repos = 1 PC · Bedarf + Zeit + Bench · 1MB = 1024 · ? = UNKNOWN, nie FAIL · Fehler = Feature</div>
+<p><button id="go">▶ STRESS TEST START</button> <span id="sum"></span></p>
+<div id="out"></div>
+<script>
+// MOVE: stress() war in pipeline.js, Import-Fail. Jetzt hier drin, kein Import.
+const REPOS=[
+ {nr:11,name:"atom.PC",url:"https://github.com/iki1uc/atom.PC"},
+ {nr:22,name:"vital",  url:"https://github.com/iki1uc/vital"},
+ // 33..99 Namen ? UNKNOWN, kein Raten. Hier eintragen, dann stressen sie mit.
+ {nr:33,name:"?"},{nr:44,name:"?"},{nr:55,name:"?"},
+ {nr:66,name:"?"},{nr:77,name:"?"},{nr:88,name:"?"},{nr:99,name:"?"}
+];
+async function stressEins(r){
+ if(r.name==="?")return{...r,bedarf:"? UNKNOWN",zeit:"?",bench:"Name fehlt",cls:"un"};
+ const t0=performance.now();
+ try{
+  const a=await fetch("https://api.github.com/repos/iki1uc/"+r.name);
+  const ms=Math.round(performance.now()-t0);
+  if(!a.ok)return{...r,bedarf:"? UNKNOWN HTTP "+a.status,zeit:ms+"ms",bench:"Fehler = Feature",cls:"un"};
+  const j=await a.json();
+  return{...r,bedarf:"OK",zeit:ms+"ms",
+   bench:(j.size/1024).toFixed(2)+" MB · "+(j.language||"?")+" · ★"+j.stargazers_count,cls:"ok"};
+ }catch(e){return{...r,bedarf:"? UNKNOWN Netz",zeit:Math.round(performance.now()-t0)+"ms",
+   bench:"Fehler = Feature: "+e.message,cls:"un"}}
+}
+async function stress(){ // alle 9 gleichzeitig = Stress
+ return Promise.all(REPOS.map(stressEins)); }
+document.getElementById("go").onclick=async()=>{
+ const out=document.getElementById("out"),sum=document.getElementById("sum");
+ out.innerHTML='<div class="card un">stresse... 27er Karussell · 3× ewig 3</div>';sum.textContent="";
+ const t0=performance.now(),res=await stress();
+ out.innerHTML=res.map(r=>`<div class="card ${r.cls}"><b>${r.nr} — ${r.name}</b>
+  · ${r.bedarf} · ${r.zeit} · ${r.bench}
+  ${r.url?`<br><a href="${r.url}">${r.url}</a>`:""}</div>`).join("");
+ sum.textContent=res.filter(r=>r.bedarf==="OK").length+"/9 OK · gesamt "+
+  Math.round(performance.now()-t0)+"ms";
+};
+</script></body></html>
