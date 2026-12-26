@@ -1,0 +1,56 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vol.3 · CTRL.LER · ATOM.PC</title><style>body{margin:0;background:#04060a;color:#e6efe8;font:15px system-ui}main{max-width:960px;margin:auto;padding:22px}
+h1{color:#ffd700;font-size:44px}h2{color:#5cf0ff;margin-top:28px}a{color:#7cfc00;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.card{background:#0a1018;border:1px solid #1f2a38;border-radius:12px;padding:16px}
+.card b{font-size:20px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #1f2a38;padding:8px;text-align:left}
+button{font:inherit;padding:11px 16px;margin:4px;cursor:pointer;background:#123d24;color:#7cfc00;border:1px solid #7cfc00;border-radius:9px}
+#log{white-space:pre-wrap;background:#000;padding:12px;border-radius:8px}.gold{color:#ffd700}.bad{color:#ff8888}</style></head><body><main>
+<h1>vol.3 · CTRL.LER</h1><p>ATOM.PC · alles geklärt auf einer Seite · HOME 40 · MITTE 41 · HALT = ZIEL · Name = Funktion</p>
+
+<h2>1 · Die drei Volumen</h2><div class="grid">
+<div class="card"><b><a href="vol.1.html">vol.1</a></b><p>Erste index, Zeuge, bleibt. ADD nie DELETE.</p></div>
+<div class="card"><b><a href="vol.2.html">vol.2</a></b><p>Zweite index, Zeuge, bleibt.</p></div>
+<div class="card"><b>vol.3</b><p>CTRL.LER: klärt, steuert, löscht nichts.</p></div>
+<div class="card"><b><a href="index.html">index</a></b><p>Workbench 3.1, Kickstart 40.68, der Rechner selber.</p></div></div>
+
+<h2>2 · Lauf 11–99</h2><table>
+<tr><th>Pos</th><th>Werk</th><th>Funktion</th></tr>
+<tr><td><a href="11.html">11</a></td><td>Canvas + Links</td><td>Start-Lauf</td></tr>
+<tr><td><a href="22.html">22</a></td><td>Kompletter PC</td><td>CPU GPU RAM SSD Was</td></tr>
+<tr><td><a href="33.html">33</a></td><td>Was fehlt GPU</td><td>Denise + Paula</td></tr>
+<tr><td><a href="44.html">44</a></td><td>% Werkzeug</td><td>Anteil, Kappe 40</td></tr>
+<tr><td><a href="55.html">55</a></td><td>° Konstellation</td><td>Drehung ±40</td></tr>
+<tr><td><a href="66.html">66</a></td><td>Zahnräder BIOS</td><td>Mainboard, Agnus</td></tr>
+<tr><td><a href="77.html">77</a></td><td>³ Pumpe Pipeline</td><td>Fuel → Energie</td></tr>
+<tr><td><a href="88.html">88</a></td><td>² Element 2u</td><td>min((u1+u2)/2,40)</td></tr>
+<tr><td><a href="99.html">99</a></td><td>§ MITTE 41</td><td>HALT=ZIEL, ? offen</td></tr></table>
+
+<h2>3 · Rest im Repo, geklärt</h2><table>
+<tr><td><a href="atlantis.html">atlantis</a></td><td>Zeuge, bleibt</td></tr>
+<tr><td><a href="cache.html">cache</a></td><td>Zwischenlager</td></tr>
+<tr><td><a href="fly.html">fly</a></td><td>Bewegung</td></tr>
+<tr><td><a href="stress.html">stress</a> + pipeline.js</td><td>Last-Test</td></tr>
+<tr><td>ice.js · use.js</td><td>Daten / CO2→O2</td></tr>
+<tr><td>js/</td><td>Motor: atom, core, SYS, RAWATOR, HOLO, NC, RESPO</td></tr>
+<tr><td>.github/workflows</td><td>static deployt, pipeline prüft, ändert keine Originale</td></tr></table>
+
+<h2>4 · Gesetz, kurz</h2>
+<p>§1 ±40 · §2 MITTE 41 fest · §3 Mystery offen · §4 Zeuge-Kette heil · §5 Anteile 100% · §6 f(f(x))=f(x) · §7 &lt;41 · §8 Name=Funktion<br>
+Zeichen: % Anteil · ° Drehung · ² Fläche · ³ Raum · ~ Abweichung · &lt; kleiner 41 · &gt; über 40 gedeckelt · ) öffnet ( schließt · ? UNKNOWN kein Raten<br>
+8 kinds: KANAL REIN BYTE FÜLLEN ZEUGE MOVE schreibt Client · AUA-BLOCKIERT HALT nur Server</p>
+
+<h2>5 · CTRL.LER Steuerung</h2>
+<p>HALT <b id="halt">AUS</b> · Position <b id="pos">40</b> · Revision <b id="rev">0</b></p>
+<p><button onclick="plug('STEP')">STEP</button><button onclick="plug('MOVE')">MOVE</button>
+<button onclick="haltSetzen(true)">HALT setzen</button><button onclick="haltSetzen(false)">HALT aufheben</button>
+<button onclick="klar()">ALLES KLAR?</button></p>
+<div id="log"></div></main><script>
+let halt=false,pos=40,rev=0,nr=0,log=[];const $=id=>document.getElementById(id);
+function L(m){nr++;log.push("#"+nr+" "+m);$("log").textContent=log.slice(-14).join("\n")}
+function render(){$("halt").textContent=halt?"AN ⛔":"AUS";$("pos").textContent=pos;$("rev").textContent=rev}
+function plug(a){if(halt){L("AUA-BLOCKIERT "+a+" · HALT aktiv, nichts bewegt");return}
+ pos=Math.min(81,pos+1);L("MOVE "+a+" · Position "+pos+(pos>=81?" · Deckel":""));render()}
+function haltSetzen(v){halt=v;rev++;L("HALT "+(v?"gesetzt":"aufgehoben")+" · Revision "+rev);render()}
+function klar(){L("KLAR: vol.1+2 Zeugen · vol.3 CTRL.LER · index Workbench · 11-99 Lauf · js Motor · workflow prüft · HALT="+(halt?"AN":"AUS")+" · ? bleibt offen")}
+render();L("vol.3 CTRL.LER bereit · alles geklärt, nichts gelöscht");
+</script></body></html>
