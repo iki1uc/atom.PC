@@ -1,4 +1,26 @@
-<!doctype html><title>55 — PC KOMPLETT — Masse zu Masse</title><style>body{margin:0;background:#111;color:#ffd700;font:12px monospace;padding:12px}</style>
-<h1>55 — KOMPLETTER PC — Grundsatz — Masse zu Masse</h1>
-<p>9 Repos=1 PC — )9( — BORG 7482 — voll me2 — black.HH.white</p>
-<p><a href="./Kompletter-Pc-Grundsatzliches-Was.html">→ Original</a> — <a href="./index.html">→ index</a></p>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>55 · Konstellation ° · ATOM.PC</title><style>body{margin:0;background:#05070e;color:#e6efe8;font:16px system-ui}main{max-width:860px;margin:auto;padding:22px}
+a{color:#ff69b4;margin-right:8px;font-weight:bold}h1{color:#ff69b4;font-size:52px;margin:10px 0}.sym{font-size:90px;color:#ff69b4}
+button{font:inherit;padding:12px 18px;margin:4px;cursor:pointer;background:#0a1018;color:#ff69b4;border:1px solid #ff69b4;border-radius:9px}
+canvas{width:100%;background:#071018;border:1px solid #1f2a38;border-radius:12px}#log{white-space:pre-wrap;background:#000;padding:12px;border-radius:8px}</style></head>
+<body><main><nav><a href="11.html">11</a> <a href="22.html">22</a> <a href="33.html">33</a> <a href="44.html">44</a> <a href="55.html">55</a> <a href="66.html">66</a> <a href="77.html">77</a> <a href="88.html">88</a> <a href="99.html">99</a></nav><div class="sym">°</div><h1>55 · Konstellation °</h1>
+<p>Drehung Winkel, HOME-Würfel ±40 · Position <b>5/9</b> · HOME 40 · MITTE 41</p>
+<canvas id="c" width="820" height="300"></canvas>
+<p>Count <b id="count">0</b> · Wert <b id="wert">0</b>/40</p>
+<p><a href="44.html"><button>◀ 44</button></a><button onclick="schritt()">1 Schritt</button>
+<button onclick="reset()">~ Start</button><a href="66.html"><button>66 ▶</button></a></p>
+<div id="log"></div></main><script>
+let count=0,winkel=0,log=[];const $=id=>document.getElementById(id);
+function L(m){log.push(m);$("log").textContent=log.slice(-10).join("\n")}
+function schritt(){count++;let wert=Math.min(count*5,40);$("count").textContent=count;$("wert").textContent=wert;
+ L("Schritt "+count+" · 55 Konstellation ° · Wert "+wert+(wert>=40?" · Deckel 40 HALT=ZIEL":""))}
+function reset(){count=0;$("count").textContent=0;$("wert").textContent=0;L("~ zurück Start 55")}
+const ctx=$("c").getContext("2d");
+function frame(){winkel+=.01+count*.002;ctx.clearRect(0,0,820,300);
+ for(let i=0;i<9;i++){let a=winkel+i*.698,x=410+Math.cos(a)*300,y=150+Math.sin(a)*105;
+  ctx.fillStyle=i===4?"#ff69b4":"#33475c";ctx.beginPath();ctx.arc(x,y,i===4?34:20,0,7);ctx.fill();
+  ctx.fillStyle="#000";ctx.font="bold 16px monospace";ctx.textAlign="center";ctx.fillText(String((i+1)*11),x,y+5)}
+ ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(410,150,8,0,7);ctx.fill();
+ ctx.fillText("41",410,140);requestAnimationFrame(frame)}
+frame();L("55 Konstellation ° bereit · Lauf 44 → 55 → 66");
+</script></body></html>
