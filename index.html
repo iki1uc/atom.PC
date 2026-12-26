@@ -1,0 +1,66 @@
+
+Atom Pc Index
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATOM.PC · Workbench</title><style>
+body{margin:0;background:#0055aa;color:#000;font:15px monospace}main{max-width:980px;margin:auto;padding:16px}
+.bar{background:#fff;border:2px solid #000;padding:6px 10px;font-weight:bold}
+.win{background:#aaa;border:2px solid #000;box-shadow:6px 6px 0 #003366;padding:14px;margin:14px 0}
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.icon{background:#bbb;border:2px solid #000;padding:14px;text-align:center;cursor:pointer}.icon b{font-size:30px;display:block}
+button,select,input{font:inherit;padding:8px;margin:3px}canvas{width:100%;background:#05070e;display:block}
+#log{white-space:pre-wrap;background:#000;color:#7cfc00;padding:10px;min-height:70px}
+.tag{display:inline-block;background:#fff;border:1px solid #000;padding:2px 7px;margin:2px;cursor:pointer}
+</style></head><body><main>
+<div class="bar">ATOM.PC Workbench 3.1 · Kickstart 40.68 · Chip RAM 2MB · Fast RAM 8MB · 3·9·81·729</div>
+
+<div class="win"><h2>)( atom zu atom</h2>
+<div class="icons" id="icons"></div></div>
+
+<div class="win"><h2>⚛ UNI(ATOM) · Magnify · Gravitation · Koop-Pool</h2>
+<p>CPU <select id="cpu"><option value="42000">i9-13900K</option><option value="44000">i9-14900K</option><option value="40000">Ryzen9 7950X</option><option value="32000">7800X3D</option></select>
+GPU <select id="gpu"><option value="85000">RTX 4090</option><option value="65000">RTX 4080</option><option value="62000">RX 7900XTX</option><option value="45000">RTX 4070</option></select>
+RAM <select id="ram"><option value="6400">DDR5-6400</option><option value="6000">DDR5-6000</option><option value="3600">DDR4-3600</option></select>
+SSD <select id="ssd"><option value="7000">PCIe4 7000</option><option value="5000">PCIe4 5000</option><option value="550">SATA 550</option></select></p>
+<p>🧲 Magnify <input type="range" id="mag" min="0.5" max="3" step="0.1" value="1"> <b id="magW">1.0×</b>
+<button onclick="sim()">SIMULIEREN</button></p>
+<canvas id="c" width="900" height="380"></canvas>
+<p>Kompat <b id="kompat">–</b> · Koop-Pool <b id="pool">–</b> · Cluster <b id="cluster">–</b> · Gravitation Ø <b id="grav">–</b></p></div>
+
+<div class="win"><h2>Teile · Amiga + PC · weiss selber was er ist</h2><div id="teile"></div></div>
+<div id="log"></div></main><script>
+const $=id=>document.getElementById(id),log=[];
+function L(m){log.push(m);$("log").textContent=log.slice(-12).join("\n")}
+const ICONS=[["💾","Bios-Mainboard"],["🖥","Kompletter-Pc"],["🔗","Scsi-Raid"],["🎮","GPU Denise"],["⚙","Zahnräder Agnus"]];
+$("icons").innerHTML=ICONS.map(i=>`<div class="icon" onclick="L('${i[1]}.info geöffnet')"><b>${i[0]}</b>${i[1]}.info</div>`).join("");
+const TEILE="Chip RAM,Fast RAM,ROM,Kickstart,Denise,Paula,Agnus,68000,SCSI,GPU,CPU,PSU,VRM,CMOS,ClockGen,Chipset,UEFI,TPM,NVMe,RAID,PCIe,Cooling,Case,FrontPanel,NIC,Audio,POST".split(",");
+$("teile").innerHTML=TEILE.map(t=>`<span class="tag" onclick="L('${t} = ${t} · Name=Funktion')">${t}</span>`).join("");
+/* UNI(ATOM) Kern: masse normiert, kompat echt wo Prüfung existiert, sonst 0.75 Annahme deklariert.
+   gravitation = magnify*masseA*masseB*kompat · cluster > 0.35 · pool = Summe geclusterter Paare */
+let winkel=0,werte=[.8,.9,.8,.85],linien=[];
+function sim(){
+ let cpu=+$("cpu").value,gpu=+$("gpu").value,ram=+$("ram").value,ssd=+$("ssd").value,mag=+$("mag").value;
+ $("magW").textContent=mag.toFixed(1)+"×";
+ let masse=[cpu/50000,gpu/90000,ram/8000,ssd/8000].map(v=>Math.min(1,Math.max(.2,v)));werte=masse;
+ let pen=0,r=gpu/cpu; if(r>1.8)pen+=15; if(r<.5)pen+=10; if(ram<4800&&cpu>35000)pen+=10; if(ssd<1000&&gpu>40000)pen+=8;
+ let kompat=Math.max(0,100-pen);
+ let namen=["CPU","GPU","RAM","SSD"],pool=0,cluster=[],sum=0,n=0;linien=[];
+ for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+   let echt=(i===0&&j===1)?1-(r>1.8?.15:r<.5?.10:0):(i===0&&j===2)?(ram<4800&&cpu>35000?.9:1):(i===1&&j===3)?(ssd<1000?.92:1):0.75;
+   let g=mag*masse[i]*masse[j]*echt;sum+=g;n++;linien.push([i,j,g]);
+   if(g>0.35){pool+=g;cluster.push(namen[i]+"-"+namen[j])}
+ }
+ $("kompat").textContent=kompat+"%";$("pool").textContent=pool.toFixed(2);
+ $("cluster").textContent=cluster.join(" · ")||"keine";$("grav").textContent=(sum/n).toFixed(2);
+ L("SIMULIEREN · Kompat "+kompat+"% · Pool "+pool.toFixed(2)+" · Magnify "+mag.toFixed(1)+"×");
+}
+$("mag").oninput=sim;document.querySelectorAll("select").forEach(s=>s.onchange=sim);
+const ctx=$("c").getContext("2d"),farben=["#88ddff","#ff66aa","#f0d080","#8cf0d0"],namen=["CPU","GPU","RAM","SSD"];
+function frame(){winkel+=.008;ctx.clearRect(0,0,900,380);
+ let p=werte.map((v,i)=>[450+Math.cos(winkel+i*1.57)*260,190+Math.sin(winkel+i*1.57)*120]);
+ linien.forEach(([i,j,g])=>{ctx.strokeStyle=g>.35?"#ffd700":"#226644";ctx.lineWidth=1+g*5;
+  ctx.beginPath();ctx.moveTo(p[i][0],p[i][1]);ctx.lineTo(p[j][0],p[j][1]);ctx.stroke()});
+ p.forEach((q,i)=>{ctx.fillStyle=farben[i];ctx.beginPath();ctx.arc(q[0],q[1],22+werte[i]*38,0,7);ctx.fill();
+  ctx.fillStyle="#000";ctx.font="bold 15px monospace";ctx.textAlign="center";ctx.fillText(namen[i],q[0],q[1]+5)});
+ requestAnimationFrame(frame)}
+sim();frame();L("ATOM.PC bereit · )( atom zu atom · offline zuerst");
+</script></body></html>
