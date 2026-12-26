@@ -1,1 +1,27 @@
-{"meta":{"title":null},"payload":{"codeViewBlobLayoutRoute":{"codeLineWrapEnabled":false,"refInfo":{"name":"main","listCacheKey":"v0:1788775205.0","canEdit":true,"refType":"branch","currentOid":"0b415ff1e9376b98e880c21f80c68e37e757bf0f","canEditOnDefaultBranch":true,"fileExistsOnDefault":true},"path":"LICENSE","blob":{"copilotSWEAgentEnabled":false,"dependabotInfo":{"showConfigurationBanner":false,"configFilePath":null,"networkDependabotPath":"/iki1uc/MAINBOARD.html/network/updates","dismissConfigurationNoticePath":"/settings/dismiss-notice/dependabot_configuration_notice","configurationNoticeDismissed":false},"displayName":"LICENSE","displayUrl":"https://github.com/iki1uc/MAINBOARD.html/blob/main/LICENSE?raw=true","headerInfo":{"blobSize":"547 Bytes","deleteTooltip":"Delete this file","editTooltip":"Edit this file","ghDesktopPath":"x-github-client://openRepo/https://github.com/iki1uc/MAINBOARD.html?branch=main&filepath=LICENSE","isGitLfs":false,"onBranch":true,"shortPath":"f24e96f","siteNavLoginPath":"/login?return_to=https%3A%2F%2Fgithub.com%2Fiki1uc%2FMAINBOARD.html%2F_layout%2Fmain%2FLICENSE","isCSV":false,"isRichtext":false,"lineInfo":{"truncatedLoc":"16","truncatedSloc":"12"},"mode":"file"},"image":false,"isCodeownersFile":null,"isPlain":false,"isValidLegacyIssueTemplate":false,"isIssueTemplate":false,"isDiscussionTemplate":false,"language":"Text","languageID":372,"large":false,"planSupportInfo":{"repoIsFork":null,"repoOwnedByCurrentUser":null,"requestFullPath":"/iki1uc/MAINBOARD.html/_layout/main/LICENSE","showFreeOrgGatedFeatureMessage":null,"showPlanSupportBanner":null,"upgradeDataAttributes":null,"upgradePath":null},"publishBannersInfo":{"dismissActionNoticePath":"/settings/dismiss-notice/publish_action_from_dockerfile","releasePath":"/iki1uc/MAINBOARD.html/releases/new?marketplace=true","showPublishActionBanner":false},"rawBlobUrl":"https://github.com/iki1uc/MAINBOARD.html/raw/refs/heads/main/LICENSE","renderImageOrRaw":false,"shortPath":null,"symbolsEnabled":true,"tabSize":4,"topBannersInfo":{"overridingGlobalFundingFile":false,"globalPreferredFundingPath":null,"showInvalidCitationWarning":false,"citationHelpUrl":"https://docs.github.com/github/creating-cloning-and-archiving-repositories/creating-a-repository-on-github/about-citation-files","actionsOnboardingTip":null},"truncated":false,"viewable":true,"workflowRedirectUrl":null},"copilotInfo":null,"copilotAccessAllowed":true,"copilotSpacesEnabled":true,"modelsAccessAllowed":false,"modelsRepoIntegrationEnabled":false,"isMarketplaceEnabled":true}}}
+NC · iki1uc · Eye Brain Open
+
+Copyright 2026 iki1uc. Alle Rechte vorbehalten.
+Dieses Projekt ist proprietär.
+
+Das Kopieren, Klonen, Forken, Verbreiten, Modifizieren oder
+kommerzielle Nutzen ist ohne schriftliche Erlaubnis verboten.
+
+Nur der Autor iki1uc darf dieses Projekt verwenden, verbreiten
+oder erweitern.
+
+Externe Nutzung nur mit expliziter Business-Lizenz.
+
+Klarstellung:
+Discord offen und Team open heissen Kontakt offen.
+Sie heissen nicht Code offen, nicht Fork offen, nicht Nutzung offen.
+
+Agent seitig und Godot GPU aendern kein Recht.
+Teleport, Plug-in, Plug-out und Exporter uebertragen kein Recht.
+UEFI.NO.DANGER ist Name und Zeuge, keine Erlaubnis.
+
+Eye Brain Open · SAM führt · DEEP macht · PC befiehlt · PQ erinnert
+
+Discord: wie immer · offen
+Team: open
+
+HALT = ZIEL · SEEK liest, ordnet, hängt an · Löscht nie
