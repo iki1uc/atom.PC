@@ -1,4 +1,5 @@
 // pipeline.js - direcktV - stresst andere Respos - Bedarf + Zeit + Bench
+// leichte Aenderung: HTTP-Status ehrlich, UNKNOWN nie FAIL, Bench nur bei OK
 const RESPOS = [
   { nr:11, name:'atom.PC', url:'https://iki1uc.github.io/atom.PC/', file:'11.html', check:'use.js' },
   { nr:22, name:'directV3', url:'https://iki1uc.github.io/directV3/anker.html', file:'22.html', check:'anker.html' },
@@ -16,14 +17,14 @@ export async function stress(){
   for(let r of RESPOS){
     let t0=performance.now();
     try{
-      let res=await fetch(r.url+'?t='+Date.now(), {method:'HEAD'});
-      let t1=performance.now();
-      let bedarf = res.ok? 'OK' : 'WEISS';
-      let zeit = (t1-t0).toFixed(1)+'ms';
-      let bench = res.ok && (t1-t0)<500? 'BESTE FIGURE 2en' : 'KO 21%/42%';
-      log.push({nr:r.nr, name:r.name, bedarf, zeit, bench, url:r.url});
+      let res=await fetch(r.url+'?t='+Date.now(), {method:'HEAD', cache:'no-store'});
+      let ms=performance.now()-t0;
+      let bedarf = res.ok ? 'OK' : 'HTTP '+res.status; // 404 ist nicht WEISS, weiss sieht man nur im Bild
+      let bench = !res.ok ? '?' : ms<500 ? 'BESTE FIGURE 2en' : ms<1500 ? 'OK langsam' : 'KO 21%/42%';
+      log.push({nr:r.nr, name:r.name, bedarf, status:res.status, zeit:ms.toFixed(1)+'ms', ms:Math.round(ms), bench, url:r.url});
     }catch(e){
-      log.push({nr:r.nr, name:r.name, bedarf:'FEHLT', zeit:'∞', bench:'entwerter', url:r.url});
+      // Netz/CORS: UNKNOWN, nie FAIL, kein entwerter
+      log.push({nr:r.nr, name:r.name, bedarf:'UNKNOWN', status:0, zeit:'?', ms:null, bench:'?', url:r.url, grund:String(e&&e.message||e)});
     }
   }
   return log; // 9 Repos gestresst - Bedarf + Zeit + Bench
