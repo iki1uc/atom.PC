@@ -1,1 +1,23 @@
-
+<!DOCTYPE html><html lang=de><head><meta charset=UTF-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>IKI1UC · i.m · digital rdy</title>
+<style>body{background:#0a0a12;color:#d0d9e6;font-family:Consolas,monospace;padding:16px}h1{background:linear-gradient(90deg,#ffd700,#66ccff,#ff66ff,#00ff88);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.card{border:1px solid #333;border-radius:12px;padding:14px;margin:10px 0;background:rgba(10,10,20,.75)}a{color:#66ccff}button{background:#111;color:#ffd700;border:1px solid #ffd700;padding:6px 14px;cursor:pointer;font-family:inherit}pre{background:#06060a;padding:10px;white-space:pre-wrap}.farbe{display:flex;height:28px;border-radius:8px;overflow:hidden}.farbe div{flex:1}</style></head><body>
+<h1>i.m · digital rdy</h1>
+<div class=farbe><div style='background:#000'></div><div style='background:#fff'></div><div style='background:#ffd700'></div><div style='background:#66ccff'></div><div style='background:#ff66ff'></div><div style='background:#00ff88'></div><div style='background:#ff8c00'></div></div>
+<p>⚫⚪ Zeuge → 🎨 wir bekennen uns zu Farbe · HOME 40 · MITTE 41 · HALT = ZIEL · <b id=clock></b></p>
+<div class=card><h2>☀🌙🌬⚡🌩 WETTER</h2><canvas id=w width=900 height=240 style='width:100%;background:linear-gradient(#87ceeb,#0a0a2a);border-radius:10px'></canvas><br>
+<button onclick=male('sonne')>☀ Sonne</button><button onclick=male('mond')>🌙 Mond</button><button onclick=male('wind')>🌬 Wind</button><button onclick=male('blitz')>⚡ Blitz</button><button onclick=male('donner')>🌩 Donner</button><button onclick=male('alle')>🌈 ALLE</button></div>
+<div class=card><h2>🔗 WEGE</h2>
+<p><a href='index.html'>index.html ATOM.PC</a> · <a href='zusammen.html'>zusammen.html</a> · <a href='11.html'>11</a> <a href='33.html'>33</a> <a href='55.html'>55</a> <a href='77.html'>77</a> <a href='99.html'>99</a></p>
+<p>Workflow: pipeline.yml EIN Deploy · static.yml AUS · UNKNOWN nie FAIL</p></div>
+<button onclick=schritt()>⏭ SCHRITT <span id=n>0</span></button><pre id=log>digital rdy · 1 Klick = 1 Schritt · kein Auto</pre>
+<script>
+let n=0;function schritt(){n++;document.getElementById('n').textContent=n;log.textContent+='\n#'+n+' WIND '+(n%9)+(n%9==5?' GELB Mitte':'')}
+setInterval(()=>clock.textContent=new Date().toLocaleTimeString(),1000);
+function male(x){let c=w.getContext('2d');if(x=='alle'){c.clearRect(0,0,900,240);['sonne','mond','wind','blitz','donner'].forEach(male);return}
+if(x=='sonne'){c.fillStyle='#ffd700';c.beginPath();c.arc(110,75,40,0,7);c.fill();c.strokeStyle='#ff8c00';c.lineWidth=5;for(let i=0;i<12;i++){let a=i*Math.PI/6;c.beginPath();c.moveTo(110+Math.cos(a)*50,75+Math.sin(a)*50);c.lineTo(110+Math.cos(a)*70,75+Math.sin(a)*70);c.stroke()}}
+if(x=='mond'){c.fillStyle='#f5f3ce';c.beginPath();c.arc(790,70,38,0,7);c.fill();c.fillStyle='#16204a';c.beginPath();c.arc(814,58,34,0,7);c.fill()}
+if(x=='wind'){c.strokeStyle='#66ccff';c.lineWidth=4;for(let j=0;j<4;j++){c.beginPath();for(let i=0;i<=340;i+=10)c.lineTo(240+i,140+j*22+Math.sin(i/35+j)*10);c.stroke()}}
+if(x=='blitz'){c.fillStyle='#fff700';c.beginPath();[[470,15],[420,120],[465,120],[405,230],[530,100],[480,100],[530,15]].forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill()}
+if(x=='donner'){c.fillStyle='#555';[[300,50,52],[365,42,62],[435,50,52]].forEach(q=>{c.beginPath();c.arc(q[0],q[1],q[2],0,7);c.fill()});c.fillStyle='#fff';c.font='bold 28px Consolas';c.fillText('DONNER!',300,205)}}
+male('alle');
+</script></body></html>
