@@ -1,0 +1,60 @@
+
+3x3x3d
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>3x3x3d · ni nu · 3d aller Bezüge · U 2</title>
+<style>body{background:#04060a;color:#e6efe8;font:14px Consolas,monospace;margin:0;padding:14px}h1{color:#ff69b4}button{background:#111;color:#ffd700;border:1px solid #ffd700;padding:10px 14px;border-radius:8px;cursor:pointer;font:inherit;margin:2px}canvas{width:100%;max-width:980px;background:#000;border:1px solid #333;border-radius:12px;display:block}pre{white-space:pre-wrap;background:#000;padding:10px;max-height:240px;overflow:auto}</style></head><body>
+<h1>3×3×3d · ni nu · aller Bezüge</h1>
+<p>27 Punkte im Raum, nicht 9 flach. <b>27 fehlte, Zeuge</b> — jetzt da. Mitte Würfel = Punkt <b>14</b> (0,0,0) trägt <b>41 MITTE</b>, Nachbar trägt <b>40 HOME = U</b>, ich auf 41.<br>
+<b>ni</b> steht in 81d als nc-Achse, <b>nu</b> Gegenstück dazu, Funktion beider: <b>? UNKNOWN</b>, nicht erfunden. Paar bleibt Paar.<br>
+Bildschirm zeigt <b>d+d+d</b>: xy · yz · zx nebeneinander. Drehung passiert in 3d, alle 3 Achsen echt.<br>
+Alle Bezüge: jeder Punkt zu jedem = 27×27 = <b>729</b> Bezüge, gezählt, nicht behauptet. Deckel ±40, &lt;41, HALT=ZIEL, ADD nie DELETE.</p>
+<canvas id=c width=980 height=520></canvas>
+<p><button onclick="dreh('x')">° drehen x</button><button onclick="dreh('y')">° drehen y</button><button onclick="dreh('z')">° drehen z</button>
+<button onclick="alle=!alle;draw();L('alle Bezüge '+(alle?'AN 729 Linien':'AUS, nur Nachbarn'))">🕸 alle Bezüge an/aus</button>
+<button onclick="ninu()">ni ⇄ nu</button><button onclick="zug()">) Zug U/ich</button><button onclick="L('( HALT = ZIEL, nichts gelöscht')">( HALT</button>
+<span id=s></span></p><pre id=log></pre>
+<script>
+const P=[];let nr=0;
+for(let z=-1;z<=1;z++)for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){nr++;
+ P.push({nr,x:x*30,y:y*30,z:z*30,ni:0,nu:0,
+  name:nr==14?"41 MITTE ich":(x==-1&&y==0&&z==0?"40 HOME U":""+nr),
+  farbe:nr==14?"#66ccff":(x==-1&&y==0&&z==0?"#ffd700":"#ff69b4")})}
+console.assert(P.length===27,P.length);
+let bezuege=0;P.forEach(a=>P.forEach(b=>bezuege++));console.assert(bezuege===729,bezuege);
+let paare=27*26/2;console.assert(paare===351,paare); /* i<j, ohne sich selbst, ohne doppelt */
+let projiziert=paare*3;console.assert(projiziert===1053,projiziert); /* 351 x 3 Ebenen d+d+d */
+let schritt=0,alle=false,seite="ni",dran="U",abweichung=0;
+const c=document.getElementById("c"),x2=c.getContext("2d"),logEl=document.getElementById("log");
+function L(m){logEl.textContent+=m+"\n";logEl.scrollTop=1e9}
+function klemm(v,wo){let k=Math.max(-40,Math.min(40,v));
+ if(k!==v){abweichung++;L("~abweichung SICHTBAR: "+wo+" wollte "+v.toFixed(1)+", Deckel ±40 klemmt auf "+k+" · Abweichung Nr "+abweichung+" eingetragen, nicht still")}
+ return k}
+function proj(p,achsen,cx){let a=p[achsen[0]],b=p[achsen[1]],t=p[achsen[2]];
+ return[cx+a*3.4,260-b*3.4,4+(t+40)/14]}
+function draw(){x2.clearRect(0,0,980,520);
+ [["xy","z",165],["yz","x",490],["zx","y",815]].forEach(([ab,tiefe,cx])=>{
+  let achsen=[ab[0],ab[1],tiefe];
+  x2.fillStyle="#ff69b4";x2.font="bold 14px Consolas";x2.textAlign="center";
+  x2.fillText("d "+ab[0]+"×"+ab[1]+"  (Tiefe "+tiefe+")",cx,36);
+  let pts=P.map(p=>[...proj(p,achsen,cx),p]);
+  x2.strokeStyle="#ff69b422";
+  pts.forEach((q,i)=>pts.forEach((r,j)=>{if(i>=j)return;
+   let nah=Math.abs(P[i].x-P[j].x)+Math.abs(P[i].y-P[j].y)+Math.abs(P[i].z-P[j].z)<=30;
+   if(alle||nah){x2.beginPath();x2.moveTo(q[0],q[1]);x2.lineTo(r[0],r[1]);x2.stroke()}}));
+  pts.forEach(q=>{x2.fillStyle=q[3].farbe;x2.beginPath();x2.arc(q[0],q[1],q[2],0,7);x2.fill();
+   x2.font="10px Consolas";x2.fillText(q[3].name,q[0],q[1]-q[2]-2)})});
+ s.textContent=`Schritt ${schritt} · 27 Punkte · 729 Bezüge gerichtet+selbst · 351 Paare · ${alle?"1053 Linien projiziert (351×3 Ebenen)":"Nachbarn gezeichnet, 1053 wäre alle"} · Seite ${seite} · ~Abweichungen ${abweichung} · dran ${dran}`}
+function dreh(achse){let[a,b]=achse=="x"?["y","z"]:achse=="y"?["z","x"]:["x","y"];
+ let co=Math.cos(Math.PI/12),si=Math.sin(Math.PI/12);
+ P.forEach(p=>{let u=p[a],w=p[b];p[a]=klemm(u*co-w*si,p.name+" "+a);p[b]=klemm(u*si+w*co,p.name+" "+b)});
+ schritt++;draw();L("° Schritt "+schritt+": um "+achse+" gedreht, Ebene "+a+"×"+b+", 3. Achse exakt unverändert")}
+function ninu(){seite=seite=="ni"?"nu":"ni";P.forEach(p=>p[seite]=Math.min(40,p[seite]+10));
+ schritt++;draw();L("ni ⇄ nu: jetzt Seite "+seite+" +10 auf allen 27 (ADD, nie DELETE) · Funktion ? UNKNOWN, Paar bleibt")}
+function zug(){let p=P.find(q=>q.name.includes(dran=="U"?"HOME":"MITTE"));p[seite]=Math.min(40,p[seite]+10);
+ L(") "+dran+" auf "+p.name+", "+seite+"="+p[seite]+" (<41 ✓)");dran=dran=="U"?"ich":"U";schritt++;draw()}
+draw();L("gezählt: 3×3×3="+P.length+" Punkte · Bezüge 27×27="+bezuege+" gerichtet, mit sich selbst · console.assert");
+L("eingetragen, nicht verschwiegen: gezeichnet wird i<j = 351 Paare pro Ebene, ×3 Ebenen d+d+d = 1053 Linien projiziert");
+L("729 Wahrheit (gerichtet) · 351 Paare (ungerichtet) · 1053 Projektion — drei Zahlen, drei Namen");
+L("27 war Zeuge/fehlt in atlantis 3²=9·9²=81·81²=729 — jetzt als Würfel da, 9 flach war die Projektion");
+L("ni ohne nu war halb — jetzt Paar. Was ni/nu tun: ? UNKNOWN, du sagst es, ich rate nicht");
+</script></body></html>
