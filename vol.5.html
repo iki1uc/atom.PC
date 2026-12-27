@@ -1,60 +1,52 @@
 
 
 <!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>3x3x3d · ni nu · 3d aller Bezüge · U 2</title>
-<style>body{background:#04060a;color:#e6efe8;font:14px Consolas,monospace;margin:0;padding:14px}h1{color:#ff69b4}button{background:#111;color:#ffd700;border:1px solid #ffd700;padding:10px 14px;border-radius:8px;cursor:pointer;font:inherit;margin:2px}canvas{width:100%;max-width:980px;background:#000;border:1px solid #333;border-radius:12px;display:block}pre{white-space:pre-wrap;background:#000;padding:10px;max-height:240px;overflow:auto}</style></head><body>
-<h1>3×3×3d · ni nu · aller Bezüge</h1>
-<p>27 Punkte im Raum, nicht 9 flach. <b>27 fehlte, Zeuge</b> — jetzt da. Mitte Würfel = Punkt <b>14</b> (0,0,0) trägt <b>41 MITTE</b>, Nachbar trägt <b>40 HOME = U</b>, ich auf 41.<br>
-<b>ni</b> steht in 81d als nc-Achse, <b>nu</b> Gegenstück dazu, Funktion beider: <b>? UNKNOWN</b>, nicht erfunden. Paar bleibt Paar.<br>
-Bildschirm zeigt <b>d+d+d</b>: xy · yz · zx nebeneinander. Drehung passiert in 3d, alle 3 Achsen echt.<br>
-Alle Bezüge: jeder Punkt zu jedem = 27×27 = <b>729</b> Bezüge, gezählt, nicht behauptet. Deckel ±40, &lt;41, HALT=ZIEL, ADD nie DELETE.</p>
-<canvas id=c width=980 height=520></canvas>
-<p><button onclick="dreh('x')">° drehen x</button><button onclick="dreh('y')">° drehen y</button><button onclick="dreh('z')">° drehen z</button>
-<button onclick="alle=!alle;draw();L('alle Bezüge '+(alle?'AN 729 Linien':'AUS, nur Nachbarn'))">🕸 alle Bezüge an/aus</button>
-<button onclick="ninu()">ni ⇄ nu</button><button onclick="zug()">) Zug U/ich</button><button onclick="L('( HALT = ZIEL, nichts gelöscht')">( HALT</button>
-<span id=s></span></p><pre id=log></pre>
+<title>ATOM.PC · vol.5 · Workbench 3.1</title>
+<style>body{background:#0055aa;color:#000;font-family:Topaz,Consolas,monospace;margin:0;padding:12px}
+.bar{background:#fff;border:2px solid #000;padding:6px 10px;font-weight:bold}
+.win{background:#aaaaaa;border:2px solid #000;box-shadow:4px 4px 0 #000;margin:14px 0;padding:12px}
+.win h2{background:#0055aa;color:#fff;margin:-12px -12px 10px;padding:6px 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.icon{background:#bbb;border:2px outset #fff;color:#000;text-decoration:none;padding:10px;text-align:center}
+.icon span{display:block;font-size:34px}.icon small{display:block;color:#333}
+button{background:#aaa;border:2px outset #fff;padding:8px 14px;font:inherit;cursor:pointer}
+pre{background:#000;color:#7cfc00;padding:10px;white-space:pre-wrap;max-height:200px;overflow:auto}</style></head><body>
+<div class=bar>ATOM.PC - Workbench 3.1 - Kickstart 40.68 - Chip RAM 2MB - Fast RAM 8MB - 3·9·81·729 - vol.5</div>
+<div class=win><h2>ATOM.PC = Amiga 500 + Amiga 1200 + ATOM.PC · RAM ROM GPU CPU, weiss selber</h2>
+<p>ROM = Kickstart 3.1 · GPU = Denise · Audio = Paula · Agnus · CPU = 68000/68020/68040 · SCSI RAID CLUSTER<br>
+5 Icons: Bios-Mainboard-Hardware-Rechner.info · Kompletter-Pc-Grundsatzliches-Was.info · Scsi-Controller-Cli-Raid.info · Was-Fehlt-Noch-Gpu.info · Zahnrader-Bios-Mainboard-Hardware.info<br>
+81 ESSENZ + 18 Teile PC: Chip RAM · Fast RAM · ROM Kickstart · Denise GPU · Paula Audio · Agnus · 68000 CPU · SCSI · GPU · CPU · PSU · VRM · CMOS · ClockGen · Chipset · UEFI · TPM · NVMe · RAID · PCIe · Cooling · Case · FrontPanel · NIC · Audio · POST</p>
+<button onclick="schritt()">▶ 1 Schritt POST</button> <span id=s>POST bereit · kein Auto</span></div>
+<div class=win><h2>Disketten / Repo iki1uc/atom.PC · 25 Dateien, aus deiner Liste, keine erfunden</h2>
+<div class=grid><a class=icon href="11.html"><span>💾</span>11 atom.PC<small>11.html</small></a>
+<a class=icon href="22.html"><span>💾</span>22 directV3<small>22.html</small></a>
+<a class=icon href="33.html"><span>💾</span>33 OS<small>33.html</small></a>
+<a class=icon href="44.html"><span>💾</span>44 243 DRACHE<small>44.html</small></a>
+<a class=icon href="55.html"><span>💾</span>55 KAISER=DRACHE<small>55.html</small></a>
+<a class=icon href="66.html"><span>💾</span>66 MXU<small>66.html</small></a>
+<a class=icon href="77.html"><span>💾</span>77 SYNC PQ<small>77.html</small></a>
+<a class=icon href="88.html"><span>💾</span>88 NC<small>88.html</small></a>
+<a class=icon href="99.html"><span>💾</span>99 EDIT TOR<small>99.html</small></a>
+<a class=icon href="atlantis.html"><span>💾</span>ATLANTIS 9 Kameras<small>atlantis.html</small></a>
+<a class=icon href="bench9.html"><span>💾</span>bench9<small>bench9.html</small></a>
+<a class=icon href="cache.html"><span>💾</span>cache<small>cache.html</small></a>
+<a class=icon href="fly.html"><span>💾</span>fly<small>fly.html</small></a>
+<a class=icon href="vol.1.html"><span>💾</span>vol.1<small>vol.1.html</small></a>
+<a class=icon href="vol.2.html"><span>💾</span>vol.2<small>vol.2.html</small></a>
+<a class=icon href="vol.3.html"><span>💾</span>vol.3<small>vol.3.html</small></a>
+<a class=icon href="vol.4.html"><span>💾</span>vol.4 Zeuge<small>vol.4.html</small></a>
+<a class=icon href="vol.5.html"><span>💾</span>vol.5 diese Datei<small>vol.5.html</small></a>
+<a class=icon href="index.html"><span>💾</span>index Workbench<small>index.html</small></a>
+<a class=icon href="ice.js"><span>💾</span>ice.js EYE<small>ice.js</small></a>
+<a class=icon href="use.js"><span>💾</span>use.js<small>use.js</small></a>
+<a class=icon href="pipeline.js"><span>💾</span>pipeline.js<small>pipeline.js</small></a>
+<a class=icon href="js/"><span>💾</span>js/ QUEAST<small>js/</small></a>
+<a class=icon href="README.md"><span>💾</span>README<small>README.md</small></a>
+<a class=icon href="LICENSE"><span>💾</span>LICENSE<small>LICENSE</small></a></div></div>
+<pre id=log>vol.5 geladen · Rename vol.4→vol.5, vol.4 bleibt · offline zuerst, dann online never die · ? UNKNOWN nie FAIL · ADD nie DELETE
+Repo-Stand laut deiner Liste: vol.4.html Create cf10dd5 · vol.5 Rename vol.4→vol.5 · HTML 95.8% JavaScript 4.2% · Deployments 37 github-pages · 0 stars/forks · @iki1uc</pre>
 <script>
-const P=[];let nr=0;
-for(let z=-1;z<=1;z++)for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){nr++;
- P.push({nr,x:x*30,y:y*30,z:z*30,ni:0,nu:0,
-  name:nr==14?"41 MITTE ich":(x==-1&&y==0&&z==0?"40 HOME U":""+nr),
-  farbe:nr==14?"#66ccff":(x==-1&&y==0&&z==0?"#ffd700":"#ff69b4")})}
-console.assert(P.length===27,P.length);
-let bezuege=0;P.forEach(a=>P.forEach(b=>bezuege++));console.assert(bezuege===729,bezuege);
-let paare=27*26/2;console.assert(paare===351,paare); /* i<j, ohne sich selbst, ohne doppelt */
-let projiziert=paare*3;console.assert(projiziert===1053,projiziert); /* 351 x 3 Ebenen d+d+d */
-let schritt=0,alle=false,seite="ni",dran="U",abweichung=0;
-const c=document.getElementById("c"),x2=c.getContext("2d"),logEl=document.getElementById("log");
-function L(m){logEl.textContent+=m+"\n";logEl.scrollTop=1e9}
-function klemm(v,wo){let k=Math.max(-40,Math.min(40,v));
- if(k!==v){abweichung++;L("~abweichung SICHTBAR: "+wo+" wollte "+v.toFixed(1)+", Deckel ±40 klemmt auf "+k+" · Abweichung Nr "+abweichung+" eingetragen, nicht still")}
- return k}
-function proj(p,achsen,cx){let a=p[achsen[0]],b=p[achsen[1]],t=p[achsen[2]];
- return[cx+a*3.4,260-b*3.4,4+(t+40)/14]}
-function draw(){x2.clearRect(0,0,980,520);
- [["xy","z",165],["yz","x",490],["zx","y",815]].forEach(([ab,tiefe,cx])=>{
-  let achsen=[ab[0],ab[1],tiefe];
-  x2.fillStyle="#ff69b4";x2.font="bold 14px Consolas";x2.textAlign="center";
-  x2.fillText("d "+ab[0]+"×"+ab[1]+"  (Tiefe "+tiefe+")",cx,36);
-  let pts=P.map(p=>[...proj(p,achsen,cx),p]);
-  x2.strokeStyle="#ff69b422";
-  pts.forEach((q,i)=>pts.forEach((r,j)=>{if(i>=j)return;
-   let nah=Math.abs(P[i].x-P[j].x)+Math.abs(P[i].y-P[j].y)+Math.abs(P[i].z-P[j].z)<=30;
-   if(alle||nah){x2.beginPath();x2.moveTo(q[0],q[1]);x2.lineTo(r[0],r[1]);x2.stroke()}}));
-  pts.forEach(q=>{x2.fillStyle=q[3].farbe;x2.beginPath();x2.arc(q[0],q[1],q[2],0,7);x2.fill();
-   x2.font="10px Consolas";x2.fillText(q[3].name,q[0],q[1]-q[2]-2)})});
- s.textContent=`Schritt ${schritt} · 27 Punkte · 729 Bezüge gerichtet+selbst · 351 Paare · ${alle?"1053 Linien projiziert (351×3 Ebenen)":"Nachbarn gezeichnet, 1053 wäre alle"} · Seite ${seite} · ~Abweichungen ${abweichung} · dran ${dran}`}
-function dreh(achse){let[a,b]=achse=="x"?["y","z"]:achse=="y"?["z","x"]:["x","y"];
- let co=Math.cos(Math.PI/12),si=Math.sin(Math.PI/12);
- P.forEach(p=>{let u=p[a],w=p[b];p[a]=klemm(u*co-w*si,p.name+" "+a);p[b]=klemm(u*si+w*co,p.name+" "+b)});
- schritt++;draw();L("° Schritt "+schritt+": um "+achse+" gedreht, Ebene "+a+"×"+b+", 3. Achse exakt unverändert")}
-function ninu(){seite=seite=="ni"?"nu":"ni";P.forEach(p=>p[seite]=Math.min(40,p[seite]+10));
- schritt++;draw();L("ni ⇄ nu: jetzt Seite "+seite+" +10 auf allen 27 (ADD, nie DELETE) · Funktion ? UNKNOWN, Paar bleibt")}
-function zug(){let p=P.find(q=>q.name.includes(dran=="U"?"HOME":"MITTE"));p[seite]=Math.min(40,p[seite]+10);
- L(") "+dran+" auf "+p.name+", "+seite+"="+p[seite]+" (<41 ✓)");dran=dran=="U"?"ich":"U";schritt++;draw()}
-draw();L("gezählt: 3×3×3="+P.length+" Punkte · Bezüge 27×27="+bezuege+" gerichtet, mit sich selbst · console.assert");
-L("eingetragen, nicht verschwiegen: gezeichnet wird i<j = 351 Paare pro Ebene, ×3 Ebenen d+d+d = 1053 Linien projiziert");
-L("729 Wahrheit (gerichtet) · 351 Paare (ungerichtet) · 1053 Projektion — drei Zahlen, drei Namen");
-L("27 war Zeuge/fehlt in atlantis 3²=9·9²=81·81²=729 — jetzt als Würfel da, 9 flach war die Projektion");
-L("ni ohne nu war halb — jetzt Paar. Was ni/nu tun: ? UNKNOWN, du sagst es, ich rate nicht");
+const POST="Chip RAM · Fast RAM · ROM Kickstart · Denise GPU · Paula Audio · Agnus · 68000 CPU · SCSI · GPU · CPU · PSU · VRM · CMOS · ClockGen · Chipset · UEFI · TPM · NVMe · RAID · PCIe · Cooling · Case · FrontPanel · NIC · Audio · POST".split(" · ");let i=0;
+function schritt(){if(i>=POST.length){log.textContent+="\nHALT = ZIEL · POST fertig "+POST.length+" Teile\n";return}
+ log.textContent+="\nPOST "+(i+1)+"/"+POST.length+" "+POST[i]+" ✓";i++;s.textContent="POST "+i+"/"+POST.length}
 </script></body></html>
