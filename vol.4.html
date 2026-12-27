@@ -1,0 +1,51 @@
+
+Vol 4
+<!doctype html><html lang=de><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>ATOM.PC · vol.4 · Workbench 3.1</title>
+<style>body{background:#0055aa;color:#000;font-family:Topaz,Consolas,monospace;margin:0;padding:12px}
+.bar{background:#fff;border:2px solid #000;padding:6px 10px;font-weight:bold}
+.win{background:#aaaaaa;border:2px solid #000;box-shadow:4px 4px 0 #000;margin:14px 0;padding:12px}
+.win h2{background:#0055aa;color:#fff;margin:-12px -12px 10px;padding:6px 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.icon{background:#bbb;border:2px outset #fff;color:#000;text-decoration:none;padding:10px;text-align:center}
+.icon span{display:block;font-size:34px}.icon small{display:block;color:#333}
+button{background:#aaa;border:2px outset #fff;padding:8px 14px;font:inherit;cursor:pointer}
+pre{background:#000;color:#7cfc00;padding:10px;white-space:pre-wrap;max-height:200px;overflow:auto}</style></head><body>
+<div class=bar>ATOM.PC - Workbench 3.1 - Kickstart 40.68 - Chip RAM 2MB - Fast RAM 8MB - 3·9·81·729 - vol.4</div>
+<div class=win><h2>ATOM.PC = Amiga 500 + Amiga 1200 + ATOM.PC · RAM ROM GPU CPU, weiss selber</h2>
+<p>ROM = Kickstart 3.1 · GPU = Denise · Audio = Paula · Agnus · CPU = 68000/68020/68040 · SCSI RAID CLUSTER<br>
+5 Icons: Bios-Mainboard-Hardware-Rechner.info · Kompletter-Pc-Grundsatzliches-Was.info · Scsi-Controller-Cli-Raid.info · Was-Fehlt-Noch-Gpu.info · Zahnrader-Bios-Mainboard-Hardware.info<br>
+81 ESSENZ + 18 Teile PC: Chip RAM · Fast RAM · ROM Kickstart · Denise GPU · Paula Audio · Agnus · 68000 CPU · SCSI · GPU · CPU · PSU · VRM · CMOS · ClockGen · Chipset · UEFI · TPM · NVMe · RAID · PCIe · Cooling · Case · FrontPanel · NIC · Audio · POST</p>
+<button onclick="schritt()">▶ 1 Schritt POST</button> <span id=s>POST bereit · kein Auto</span></div>
+<div class=win><h2>Disketten / Repo iki1uc/atom.PC · 24 Dateien, aus deiner Liste, keine erfunden</h2>
+<div class=grid><a class=icon href="11.html"><span>💾</span>11 atom.PC<small>11.html</small></a>
+<a class=icon href="22.html"><span>💾</span>22 directV3<small>22.html</small></a>
+<a class=icon href="33.html"><span>💾</span>33 OS<small>33.html</small></a>
+<a class=icon href="44.html"><span>💾</span>44 243 DRACHE<small>44.html</small></a>
+<a class=icon href="55.html"><span>💾</span>55 KAISER=DRACHE<small>55.html</small></a>
+<a class=icon href="66.html"><span>💾</span>66 MXU<small>66.html</small></a>
+<a class=icon href="77.html"><span>💾</span>77 SYNC PQ<small>77.html</small></a>
+<a class=icon href="88.html"><span>💾</span>88 NC<small>88.html</small></a>
+<a class=icon href="99.html"><span>💾</span>99 EDIT TOR<small>99.html</small></a>
+<a class=icon href="atlantis.html"><span>💾</span>ATLANTIS 9 Kameras<small>atlantis.html</small></a>
+<a class=icon href="bench9.html"><span>💾</span>bench9<small>bench9.html</small></a>
+<a class=icon href="cache.html"><span>💾</span>cache<small>cache.html</small></a>
+<a class=icon href="fly.html"><span>💾</span>fly<small>fly.html</small></a>
+<a class=icon href="vol.1.html"><span>💾</span>vol.1<small>vol.1.html</small></a>
+<a class=icon href="vol.2.html"><span>💾</span>vol.2<small>vol.2.html</small></a>
+<a class=icon href="vol.3.html"><span>💾</span>vol.3<small>vol.3.html</small></a>
+<a class=icon href="vol.4.html"><span>💾</span>vol.4 diese Datei<small>vol.4.html</small></a>
+<a class=icon href="index.html"><span>💾</span>index Workbench<small>index.html</small></a>
+<a class=icon href="ice.js"><span>💾</span>ice.js EYE<small>ice.js</small></a>
+<a class=icon href="use.js"><span>💾</span>use.js<small>use.js</small></a>
+<a class=icon href="pipeline.js"><span>💾</span>pipeline.js<small>pipeline.js</small></a>
+<a class=icon href="js/"><span>💾</span>js/ QUEAST<small>js/</small></a>
+<a class=icon href="README.md"><span>💾</span>README<small>README.md</small></a>
+<a class=icon href="LICENSE"><span>💾</span>LICENSE<small>LICENSE</small></a></div></div>
+<pre id=log>vol.4 geladen · offline zuerst, dann online never die · ? UNKNOWN nie FAIL · ADD nie DELETE
+Repo-Stand laut deiner Liste: vol.4.html Create e08218a · Deployments 37 github-pages · 0 stars/forks · @iki1uc</pre>
+<script>
+const POST="Chip RAM · Fast RAM · ROM Kickstart · Denise GPU · Paula Audio · Agnus · 68000 CPU · SCSI · GPU · CPU · PSU · VRM · CMOS · ClockGen · Chipset · UEFI · TPM · NVMe · RAID · PCIe · Cooling · Case · FrontPanel · NIC · Audio · POST".split(" · ");let i=0;
+function schritt(){if(i>=POST.length){log.textContent+="\nHALT = ZIEL · POST fertig "+POST.length+" Teile\n";return}
+ log.textContent+="\nPOST "+(i+1)+"/"+POST.length+" "+POST[i]+" ✓";i++;s.textContent="POST "+i+"/"+POST.length}
+</script></body></html>
